@@ -398,7 +398,7 @@ function faqHTML(open){return FAQ.map(function(f){return '<details'+(open?' open
 function faq(){show('<span class="lv">4장 · 자주 묻는 질문</span><h2>많이들 궁금해하는 것</h2>'+faqHTML(false)+'<button class="btn pri" onclick="nextFlow()">다음으로</button>');}
 
 /* ---------- 6장 ---------- */
-var LINKS=[["통합연금포털","흩어진 내 연금 조회, 상품 수익률·수수료 비교 (금융감독원)","https://100lifeplan.fss.or.kr"],["고용노동부 퇴직연금","제도 안내와 퇴직금 계산","https://www.moel.go.kr/retirementpay.do"],["근로복지공단 푸른씨앗","30명 이하 중소기업 퇴직연금기금 안내","https://pension.comwel.or.kr"],["내 퇴직연금 금융사 앱·고객센터","내 계좌, 상품, 디폴트옵션 확인",""],["금융감독원 퇴직연금 가이드북","더 깊이 알고 싶을 때","https://eiec.kdi.re.kr/policy/materialView.do?num=289587"]];
+var LINKS=[["통합연금포털","흩어진 내 연금 조회, 상품 수익률·수수료 비교 (금융감독원)","https://www.fss.or.kr/fss/lifeplan/lifeplanIndex/index.do?menuNo=201101"],["고용노동부 퇴직연금","제도 안내와 퇴직금 계산","https://www.moel.go.kr/retirementpay.do"],["근로복지공단 푸른씨앗","30명 이하 중소기업 퇴직연금기금 안내","https://pension.comwel.or.kr"],["내 퇴직연금 금융사 앱·고객센터","내 계좌, 상품, 디폴트옵션 확인",""],["금융감독원 퇴직연금 가이드북","더 깊이 알고 싶을 때","https://eiec.kdi.re.kr/policy/materialView.do?num=289587"]];
 function linksHTML(){return LINKS.map(function(l){return l[2]?'<a class="big" href="'+l[2]+'" target="_blank" rel="noopener">'+l[0]+'<small>'+l[1]+'</small></a>':'<div class="big">'+l[0]+'<small>'+l[1]+'</small></div>'}).join("")}
 function more(){show('<span class="lv">6장 · 더 알아볼 곳</span><h2>더 알아보고 싶다면</h2>'+linksHTML()+'<button class="btn pri" onclick="nextFlow()">마치기</button>');}
 

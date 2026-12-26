@@ -30,6 +30,7 @@ p{margin:0 0 12px}
 .hero{background:linear-gradient(160deg,#1C2E5A,#2F5FD0);color:#fff;border:0;text-align:center;padding:30px 18px}
 .hero .sub{color:#D7E2FF}
 .emoji{font-size:44px;line-height:1;margin-bottom:8px}
+a.big{text-decoration:none}a.big small{text-decoration:none}
 .big{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:10px;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;transition:all .15s}
 .big small{display:block;font-weight:400;color:var(--sub);font-size:13px;margin-top:2px}
 .big:hover{border-color:var(--blue);background:var(--sky)}
@@ -194,7 +195,7 @@ var QS=[
 ];
 var AX=[["L","N","나중에","지금"],["S","G","지키기","키우기"],["A","D","맡기기","직접"]];
 var TYPES={
-"LSA":{n:"느긋한 저금통",d:"돈은 잃기 싫지만, 챙기는 건 귀찮은 타입",good:"한번 정하면 흔들리지 않아요.",care:"고르지 않고 두면 2주 뒤 기본 상품으로 자동 운용돼요. 그게 뭔지 모르는 게 제일 위험해요.",look:"원리금보장형, 채권혼합형",todo:["default","twoweeks","safevsmixed"]},
+"LSA":{n:"느긋한 저금통",d:"돈은 잃기 싫지만, 챙기는 건 귀찮은 타입",good:"한번 정하면 흔들리지 않아요.",care:"고르지 않고 두면 몇 주 뒤 기본 상품(디폴트옵션)으로 자동 운용돼요. 그게 뭔지 모르는 게 제일 위험해요.",look:"원리금보장형, 채권혼합형",todo:["default","twoweeks","safevsmixed"]},
 "LSD":{n:"생각만 많은 신중파",d:"꼼꼼히 비교하고 싶은데, 시작이 늦는 타입",good:"비교하고 따지는 힘이 있어요.",care:"완벽하게 고르려다 계속 미루게 돼요. 일단 기본 상품부터 확인해도 충분해요.",look:"채권혼합형, 적격 TDF",todo:["mail","fee","mixed"]},
 "LGA":{n:"언젠가 큰손",d:"수익은 크게 원하지만, 손은 안 대는 타입",good:"오래 둘 돈이라는 걸 알아요.",care:"알아서 굴러가는 상품이 맞지만, 내 은퇴 연도에 맞는지는 꼭 봐야 해요.",look:"적격 TDF",todo:["tdfnum","default","fee"]},
 "LGD":{n:"벼락치기 승부사",d:"하면 제대로 하는데, 시작은 마감 직전인 타입",good:"한번 마음먹으면 직접 다 해내요.",care:"퇴직연금에는 개별 주식과 레버리지 ETF를 담을 수 없어요. 규칙부터 알고 시작하세요.",look:"주식형 ETF, 적격 TDF",todo:["banned","rule3070","twoweeks"]},
@@ -224,12 +225,12 @@ var STAGES=[
   {s:"퇴직연금은 55세가 되면 자동으로 들어온다.",a:"X",e:"<b>만 55세 이후, 퇴직한 다음 직접 신청</b>해야 받아요. 연금으로 나눠 받으면 퇴직소득세를 30~40% 덜 내요.",src:"찾기쉬운 생활법령정보(소득세법), 고용노동부"}
  ]},
  {ch:2,t:"2장 · 첫 직장 체크리스트",qs:[
-  {s:"모든 회사는 입사 첫날 퇴직연금 계좌를 열어 준다.",a:"X",e:"회사 규약마다 달라요. 입사 1년 뒤 열어 주는 곳도 많아요. 모르겠으면 인사팀에 이렇게 물어보세요.<div class='say'>제 퇴직연금이 DB인지 DC인지, 어느 금융사인지 알 수 있을까요?</div>",src:"퇴직연금 규약 실무(미래에셋투자와연금센터)"},
-  {s:"운용 상품을 안 고르면 내 돈은 그냥 현금으로 계속 놀고 있다.",a:"X",e:"새로 가입하고 안 고르면 금융사가 알려 주고, <b>알림 후 2주가 지나면</b> "+T("디폴트옵션")+"으로 자동 운용돼요. 금융사 앱에서 내 디폴트옵션이 뭔지 꼭 확인하세요.",src:"금융위원회 사전지정운용제도 보도자료(2022)"},
+  {s:"모든 회사는 입사 첫날 퇴직연금 계좌를 열어 준다.",a:"X",e:"계좌를 언제 열어 주는지는 회사 퇴직연금 규약마다 달라요. 입사 1년이 지나야 열어 주는 곳도 있어요. 모르겠으면 인사팀에 이렇게 물어보세요.<div class='say'>제 퇴직연금이 DB인지 DC인지, 어느 금융사인지 알 수 있을까요?</div>",src:"근로자퇴직급여 보장법 제20조, 회사 퇴직연금 규약"},
+  {s:"운용 상품을 안 고르면 내 돈은 그냥 현금으로 계속 놀고 있다.",a:"X",e:"가입하고 <b>4주</b> 동안 안 고르면 금융사가 알려 주고, <b>그 뒤 2주가 더 지나면</b> "+T("디폴트옵션")+"으로 자동 운용돼요. 금융사 앱에서 내 디폴트옵션이 뭔지 꼭 확인하세요.",src:"금융위원회 사전지정운용제도 보도자료(2022)"},
   {s:"이직하면 퇴직금은 IRP 계좌로 옮겨진다.",a:"O",e:"2022년 4월부터 의무예요. 단, 55세 이후 퇴직하거나 퇴직금이 300만 원 이하면 일반 통장으로 받을 수 있어요.",src:"근로복지공단 퇴직연금 가입자 교육 자료"}
  ]},
  {ch:3,t:"3장 · 상품 유형 쉽게 비교하기",qs:[
-  {s:"TDF는 원금이 보장되는 상품이다.",a:"X",e:T("TDF")+"는 실적배당형이라 손실이 날 수 있어요. 위험도를 신호등으로 보면 이래요. 은퇴가 먼 TDF는 위험등급이 2~3등급(높은~다소 높은 위험)인 경우가 많아요.<table class='tbl'><tr><th>유형</th><th>위험</th></tr><tr><td>"+T("원리금보장형")+"</td><td><span class='dot g'></span></td></tr><tr><td>"+T("채권혼합형")+"</td><td><span class='dot g'></span><span class='dot y'></span></td></tr><tr><td>TDF</td><td><span class='dot y'></span><span class='dot r'></span> <span class='sub'>은퇴가 멀수록 위험</span></td></tr><tr><td>주식형 "+T("ETF")+"</td><td><span class='dot r'></span></td></tr><tr><td>주식형 펀드</td><td><span class='dot r'></span></td></tr></table>",src:"금융감독원 퇴직연금 가이드북"},
+  {s:"TDF는 원금이 보장되는 상품이다.",a:"X",e:T("TDF")+"는 실적배당형이라 손실이 날 수 있어요. 위험도를 신호등으로 보면 이래요. 은퇴가 먼 TDF는 위험등급이 2~3등급(높은~다소 높은 위험)인 경우가 많아요.<table class='tbl'><tr><th>유형</th><th>위험</th></tr><tr><td>"+T("원리금보장형")+"</td><td><span class='dot g'></span></td></tr><tr><td>"+T("채권혼합형")+"</td><td><span class='dot g'></span><span class='dot y'></span></td></tr><tr><td>TDF</td><td><span class='dot y'></span><span class='dot r'></span> <span class='sub'>은퇴가 멀수록 위험</span></td></tr><tr><td>주식형 "+T("ETF")+"</td><td><span class='dot r'></span></td></tr><tr><td>주식형 펀드</td><td><span class='dot r'></span></td></tr></table>",src:"금융감독원 퇴직연금 가이드북, 각 TDF 투자설명서(위험등급)"},
   {s:"위험한 상품은 적립금의 70%까지만 담을 수 있다.",a:"O",e:"나머지 30%는 안전한 쪽에 둬야 해요. 단, 이름에 '적격'이 붙은 "+T("적격 TDF")+"와 채권혼합형은 <b>100%까지</b> 가능해요.",src:"퇴직연금감독규정"},
   {s:"퇴직연금 계좌로 삼성전자 주식을 직접 살 수 있다.",a:"X",e:"개별 주식, 레버리지·인버스 ETF, 사모펀드는 담을 수 없어요(상장 리츠는 예외). 대신 그 주식이 담긴 ETF로 투자할 수 있어요.",src:"퇴직연금감독규정"},
   {s:"2000년생이라면 TDF2060을 보면 된다.",a:"O",e:"<b>출생연도 + 60 = TDF 숫자</b>예요. TDF는 5년 단위라 딱 맞는 숫자가 없으면 가장 가까운 걸 보면 돼요. 이름 뒤 (H)는 "+T("환헤지")+"를 한다는 뜻이에요.",src:"TDF 빈티지 선택 관행"},
@@ -303,9 +304,10 @@ function pick(i,k){
 
 /* ---------- 결과 ---------- */
 function result(){
+  if(!TYPES[st.type]){plan();return}
   var t=TYPES[st.type],sc=st.score||[0,0,0];
   var axes=AX.map(function(a,j){var pos=sc[j]/2*100;return '<div class="axis"><span>'+a[2]+'</span><div class="track"><i style="left:calc('+pos+'% - 7px)"></i></div><span>'+a[3]+'</span></div>'}).join("");
-  var planNote=st.plan==="DB"?'<div class="warn">DB라면 지금은 직접 고를 게 거의 없어요. 대신 <b>이직할 때 퇴직금이 IRP로 옮겨지는 순간</b>부터 이 유형이 중요해져요.</div>':
+  var planNote=st.plan==="DB"?'<div class="warn">DB라면 지금은 직접 고를 게 거의 없어요. 위의 조심할 점과 상품 유형은 <b>이직해서 퇴직금이 IRP로 옮겨지는 순간</b>부터 해당돼요.</div>':
     (st.plan==="?"?'<div class="warn">아직 제도를 모른다면, 가장 먼저 <b>DB인지 DC인지 확인</b>해 보세요.</div>':'');
   var stat=st.type.charAt(0)==="L"?'<div class="tip">나만 미루는 게 아니에요. 2조 조사에서 20~30대 86명(학생 포함) 중 <b>51명(59.3%)</b>이 "언젠가는 할 생각"이라고 답했어요.</div>':'';
   show('<div class="card hero"><span class="code">'+st.type.split("").join(" · ")+'</span><div class="tname">'+t.n+'</div><p class="sub">'+t.d+'</p></div>'+
@@ -319,7 +321,7 @@ function result(){
 /* ---------- 지금 알아보면 좋은 것 ---------- */
 var KNOW={
 "default":["내 디폴트옵션이 뭔지","상품을 고르지 않으면 미리 정해 둔 상품(디폴트옵션)으로 자동 운용돼요. 금융사 앱의 퇴직연금 메뉴에서 <b>사전지정운용방법</b>을 찾아보세요. 원리금보장형인지, TDF 같은 펀드인지 확인하면 돼요.","금융위원회 사전지정운용제도 보도자료(2022)"],
-"twoweeks":["2주 안에 안 고르면 생기는 일","새로 가입하고 상품을 고르지 않으면 금융사가 알려 줘요. 알림을 받고 <b>2주가 지나도 안 고르면</b> 디폴트옵션으로 자동 운용돼요. 그 전에 직접 고르거나, 디폴트옵션이 나에게 맞는지 확인하세요.","금융위원회 사전지정운용제도 보도자료(2022)"],
+"twoweeks":["상품을 안 고르면 생기는 일","가입하고 4주 동안 상품을 고르지 않으면 금융사가 알려 줘요. 알림을 받고 <b>2주가 더 지나도 안 고르면</b> 디폴트옵션으로 자동 운용돼요. 그 전에 직접 고르거나, 디폴트옵션이 나에게 맞는지 확인하세요.","금융위원회 사전지정운용제도 보도자료(2022)"],
 "safevsmixed":["원리금보장형과 채권혼합형의 차이","<b>원리금보장형</b>은 약속한 원금과 이자를 줘요. 예금이 대표적이에요.<br><b>채권혼합형</b>은 채권 중심에 주식을 50% 미만 섞은 펀드예요. 원금 보장은 없지만, 예금보다 조금 더 벌 기회가 있어요. 둘 다 적립금의 100%까지 담을 수 있어요.","퇴직연금감독규정"],
 "mail":["운용 안내 메일에서 볼 것","① 내 제도가 DB인지 DC인지 ② 어느 금융사인지 ③ 언제까지 상품을 골라야 하는지 ④ 고르지 않으면 어떤 상품(디폴트옵션)으로 운용되는지. 이 네 가지만 보면 돼요.","금융위원회 사전지정운용제도 보도자료(2022)"],
 "fee":["수수료가 왜 중요한지","수수료(총보수)는 매년 쌓인 적립금 전체에서 빠져요. 그래서 작은 차이도 30년 넘게 쌓이면 커져요. 수수료를 0.1%p 더 내면, 다른 조건이 같을 때 30년 뒤 약 3% 덜 남아요(0.999<sup>30</sup> ≈ 0.970). 상품을 비교할 땐 수익률과 함께 수수료를 꼭 보세요.","계산 예시(2조)"],
@@ -329,7 +331,7 @@ var KNOW={
 "banned":["퇴직연금에 담을 수 없는 상품","개별 주식(상장 리츠는 예외), 레버리지·인버스 ETF, 사모펀드, 손실이 큰 파생결합증권은 담을 수 없어요. 개별 주식 대신 그 주식이 담긴 ETF로 투자할 수 있어요.","퇴직연금감독규정"],
 "checkup":["1년에 한 번 점검할 것","① 회사가 돈을 제때 넣었는지 ② 내 상품의 수익률과 수수료 ③ 만기가 된 예금이 그냥 놀고 있지 않은지 ④ 디폴트옵션이 아직 나에게 맞는지. 연말정산 때 같이 보면 잊지 않아요.","금융감독원 퇴직연금 가이드북"],
 "risklevel":["상품설명서의 위험등급","펀드에는 위험등급이 1~6등급으로 붙어 있어요. <b>1등급이 가장 위험하고, 6등급이 가장 안전해요.</b> 상품을 고르기 전에 이 숫자부터 확인하세요. 금융감독원은 2027년 1월부터 퇴직연금 ETF 매매 화면에도 위험등급을 함께 보여 주도록 바꾼다고 밝혔어요.","금융위원회 투자성 상품 위험등급 산정 가이드라인(2023), 금융감독원(2026.10)"],
-"tax":["IRP 세액공제","IRP에 내 돈을 더 넣으면 연금저축과 합쳐 1년에 900만 원까지 세액공제 대상이에요. 총급여 5,500만 원 이하는 16.5%, 초과는 13.2%를 돌려받아요. 55세 전에 해지하면 16.5% 세금이 붙으니 오래 둘 돈만 넣으세요.","국세청 연금계좌 세액공제 안내(소득세법)"]
+"tax":["IRP 세액공제","IRP에 내 돈을 더 넣으면 연금저축과 합쳐 1년에 900만 원까지 세액공제 대상이에요. 총급여 5,500만 원 이하는 16.5%, 초과는 13.2%를 돌려받아요. 55세 전에 해지하면 세액공제 받은 돈과 수익에 16.5% 세금이 붙으니(요양·파산 같은 부득이한 사유는 예외) 오래 둘 돈만 넣으세요.","국세청 연금계좌 세액공제 안내(소득세법)"]
 };
 function know(k){var x=KNOW[k];document.getElementById("sheet").innerHTML='<h3>'+x[0]+'</h3><p>'+x[1]+'</p><div class="src">출처: '+x[2]+'</div><button class="btn sec" style="margin-top:12px" onclick="closeOv()">닫기</button>';document.getElementById("ov").classList.add("on");}
 
@@ -343,7 +345,7 @@ var INTRO=["먼저, 퇴직연금이 정확히 뭔지부터 알아볼게요.","�
 function intro(si){var s=STAGES[si];show('<span class="lv">'+s.t+'</span><div class="card"><h2>'+INTRO[si]+'</h2><p class="sub">O인지 X인지 골라 보세요. 틀려도 괜찮아요. 바로 설명해 줄게요.</p><button class="btn pri" onclick="quiz('+si+',0)">시작</button></div>');}
 function done(){show('<div class="card hero"><h1>첫걸음, 다 알아봤어요</h1><p class="sub">이제 운용 안내 메일이 와도 당황하지 않을 거예요.</p><button class="btn wht" onclick="result()">내 유형 다시 보기</button></div>'+
   '<button class="btn sec" onclick="showAll()">전체 내용 한 번에 보기 (인쇄·PDF)</button>'+
-  '<div class="disc"><b>안내</b> 커리어하이 일경험 2조가 만든 교육용 초안이에요. 테스트 결과는 공부 순서를 정하기 위한 재미용이고, 특정 금융상품을 권유하지 않아요. 내 계좌의 실제 내용은 가입한 금융사와 공식 자료로 확인하세요.<br><br><b>주요 출처</b> 근로자퇴직급여 보장법·시행령(찾기쉬운 생활법령정보), 고용노동부 퇴직연금 안내, 금융위원회 사전지정운용제도 보도자료(2022), 금융위원회 예금보호한도 상향 안내(2025), 퇴직연금감독규정, 금융감독원 퇴직연금 가이드북(2026.11), 2조 4주차 고객 조사(응답자 103명)</div>');}
+  '<div class="disc"><b>안내</b> 커리어하이 일경험 2조가 만든 교육용 초안이에요. 테스트 결과는 공부 순서를 정하기 위한 재미용이고, 특정 금융상품을 권유하지 않아요. 내 계좌의 실제 내용은 가입한 금융사와 공식 자료로 확인하세요.<br><br><b>주요 출처</b> 근로자퇴직급여 보장법·시행령(찾기쉬운 생활법령정보), 고용노동부 퇴직연금 안내, 금융위원회 사전지정운용제도 보도자료(2022), 금융위원회 예금보호한도 상향 안내(2025), 퇴직연금감독규정, 금융감독원 퇴직연금 가이드북(2026.11), 고용노동부·금융감독원 2025 퇴직연금 투자 백서(2026.5), 2조 4주차 고객 조사(응답자 103명)</div>');}
 
 /* ---------- OX 퀴즈 ---------- */
 function quiz(si,qi){
@@ -367,21 +369,21 @@ function stageClear(si){
   '<button class="btn wht" onclick="nextFlow()">'+(si<STAGES.length-1?'다음 이야기로':'직접 담아 보기')+'</button></div>');
 }
 
-/* ---------- 5장 선배 퀴즈 ---------- */
+/* ---------- 5장 선배 조언 ---------- */
 function senior(){
   st.seniorDone=true;save();
   show('<span class="lv">5장 · 선배들의 후회와 조언</span><div class="card"><h2>먼저 다녀온 선배들이 남긴 한마디</h2>'+
   '<div class="quote">"노후자금"<small>40대 이상 선배</small></div>'+
   '<div class="quote">"노후복지를 위해 꾸준한 납입이 좋을 듯..."<small>40대 이상 선배</small></div>'+
   '<div class="quote">"투자와 원리금보장형의 적절한 비율"<small>40대 이상 선배</small></div>'+
-  '<div class="tip">선배들의 결론은 결국 <b>"노후자금이니 꾸준히, 깨지 말고"</b>였어요.</div>'+
+  '<div class="tip">선배들의 말을 모으면 <b>"노후자금이니 꾸준히 넣고, 투자와 안전의 비율을 챙기자"</b>예요.</div>'+
   '<div class="src">출처: 2조 4주차 고객 조사 (40대 이상 선배 응답 17명, 표본이 작아 참고용)</div></div>'+
   '<button class="btn pri" onclick="nextFlow()">다음으로</button>');
 }
 
 /* ---------- 4장 FAQ ---------- */
 var FAQ=[
- ["운용 상품을 안 고르면 어떻게 돼요?","","새로 가입하고 상품을 고르지 않으면 금융사가 알려 줘요. 알림을 받고 <b>2주가 지나도 안 고르면</b> "+T("디폴트옵션")+"(미리 정해 둔 상품)으로 자동 운용돼요. 내 디폴트옵션이 뭔지 금융사 앱에서 꼭 확인하세요.","금융위원회 사전지정운용제도 시행 보도자료(2022)"],
+ ["운용 상품을 안 고르면 어떻게 돼요?","","가입하고 4주 동안 상품을 고르지 않으면 금융사가 알려 줘요. 알림을 받고 <b>2주가 더 지나도 안 고르면</b> "+T("디폴트옵션")+"(미리 정해 둔 상품)으로 자동 운용돼요. 내 디폴트옵션이 뭔지 금융사 앱에서 꼭 확인하세요.","금융위원회 사전지정운용제도 시행 보도자료(2022)"],
  ["원금 손실이 날 수 있어요?","",T("원리금보장형")+"은 약속한 원금과 이자를 줘요. 이 중 예금처럼 보호 대상인 상품은 금융회사가 망해도 일반 예금과 따로 <b>1억 원까지</b> 보호돼요. 반면 TDF, ETF, 펀드 같은 실적배당형은 손실이 날 수 있어요.","금융위원회 예금보호한도 상향 안내(2025.9 시행)"],
  ["중간에 꺼낼 수 있어요?","","DB는 안 돼요. DC와 IRP는 법에서 정한 사유가 있어야 해요.<ul><li>집이 없는 사람이 본인 명의로 집을 살 때</li><li>집이 없는 사람이 전세금·보증금을 낼 때 (DC는 한 직장에서 1번)</li><li>본인·가족이 6개월 이상 치료가 필요하고, 의료비가 연봉의 12.5%를 넘을 때 (DC 기준)</li><li>최근 5년 안에 파산·개인회생 결정을 받았을 때, 재난 피해 등</li></ul><b>세금은 사유마다 달라요.</b><ul><li>집 구입·전세: 세액공제 받은 돈과 수익에 16.5%, 퇴직금에는 퇴직소득세가 그대로 붙어요.</li><li>요양·파산·회생·천재지변 같은 부득이한 사유: 세액공제 받은 돈과 수익에 3.3~5.5%, 퇴직금은 퇴직소득세의 70%만 내요.</li></ul>","찾기쉬운 생활법령정보(근로자퇴직급여 보장법 시행령), 소득세법, 금융감독원 연금 안내"],
  ["세액공제는 어떻게 받아요?","",T("IRP")+"에 내 돈을 더 넣으면 받을 수 있어요. 연금저축과 합쳐 <b>1년에 900만 원</b>까지 공제 대상이에요.<ul><li>총급여 5,500만 원 이하: 넣은 돈의 16.5%</li><li>총급여 5,500만 원 초과: 13.2%</li><li>12월 31일까지 넣은 돈만 그해에 인정돼요.</li></ul>","국세청 연금계좌 세액공제 안내(소득세법)"],
@@ -390,14 +392,14 @@ var FAQ=[
  ["회사가 돈을 안 넣어 주면요?","","DC형이면 회사는 <b>1년에 한 번 이상</b> 연봉의 1/12 이상을 내 계좌에 넣어야 해요.<ul><li>늦게 넣으면 회사가 지연이자를 내야 해요. 넣기로 한 날 다음 날부터 퇴직 후 14일까지는 연 10%, 그 뒤로는 연 20%예요.</li><li>한 달 넘게 안 들어오면 금융사가 10일 안에 나에게 알려 줘요.</li><li>해결이 안 되면 고용노동부(노동청)에 진정할 수 있어요.</li></ul>","근로자퇴직급여 보장법 시행령 제11조, 금융감독원 안내"],
  ["이직이 잦으면 손해예요?","","<b>1년은 다녀야 퇴직급여가 생겨요.</b> 법에서 정한 퇴직급여는 1년 이상, 일주일에 15시간 이상 일한 사람이 대상이에요.<ul><li>이직할 때 퇴직금은 내 "+T("IRP")+"로 옮겨져서 계속 쌓을 수 있어요. 깨지 않고 이어 가면 손해가 아니에요.</li><li>IRP를 해지해서 써 버리면 노후자금도, 연금으로 받을 때의 세금 혜택도 사라져요.</li></ul>","근로자퇴직급여 보장법 제4조, 근로복지공단 퇴직연금 안내"],
  ["TDF랑 ETF는 뭐가 달라요?","",T("TDF")+"는 은퇴 연도에 맞춰 비중을 알아서 바꾸는 <b>운용 방식</b>이고, "+T("ETF")+"는 거래소에서 사고파는 펀드 <b>형태</b>예요. 그래서 둘을 합친 \"TDF ETF\"도 있어요.","금융감독원 퇴직연금 가이드북"],
- ["회사가 망하면 내 퇴직연금은요?","","퇴직연금은 회사 안이 아니라 <b>회사 밖 금융사</b>에 쌓여 있어요. 그래서 DC 계좌에 이미 들어온 돈은 내 돈이에요. 회사가 돈을 제때 넣고 있는지 1년에 한 번 앱에서 확인해 두세요.","고용노동부 퇴직연금 안내"]
+ ["회사가 망하면 내 퇴직연금은요?","","퇴직연금은 회사 안이 아니라 <b>회사 밖 금융사</b>에 쌓여 있어요. 그래서 DC 계좌에 이미 들어온 돈은 내 돈이에요. DB도 2022년부터 퇴직급여의 100%를 회사 밖에 쌓아 두는 것이 법정 기준이에요. 다만 덜 쌓은 회사는 그만큼 보호가 약해져요. 회사가 돈을 제때 넣고 있는지 1년에 한 번 앱에서 확인해 두세요.","고용노동부 퇴직연금 안내, 근로자퇴직급여 보장법 시행령(최소적립비율)"]
 ];
 function faqHTML(open){return FAQ.map(function(f){return '<details'+(open?' open':'')+'><summary>'+f[0]+(f[1]?'<span class="badge">'+f[1]+'</span>':'')+'</summary><div class="ans">'+f[2]+'<div class="src">출처: '+f[3]+'</div></div></details>'}).join("")}
 function faq(){show('<span class="lv">4장 · 자주 묻는 질문</span><h2>많이들 궁금해하는 것</h2>'+faqHTML(false)+'<button class="btn pri" onclick="nextFlow()">다음으로</button>');}
 
 /* ---------- 6장 ---------- */
-var LINKS=[["통합연금포털","흩어진 내 연금을 한 번에 조회 (금융감독원)","https://100lifeplan.fss.or.kr"],["고용노동부 퇴직연금","제도 안내와 퇴직금 계산","https://www.moel.go.kr/retirementpay.do"],["근로복지공단 푸른씨앗","30명 이하 중소기업 퇴직연금기금 안내","https://pension.comwel.or.kr"],["내 퇴직연금 금융사 앱·고객센터","내 계좌, 상품, 디폴트옵션 확인",""],["금융감독원 퇴직연금 가이드북","더 깊이 알고 싶을 때","https://eiec.kdi.re.kr/policy/materialView.do?num=289587"]];
-function linksHTML(){return LINKS.map(function(l){return '<button class="big"'+(l[2]?' onclick="window.open(\''+l[2]+'\')"':'')+'>'+l[0]+'<small>'+l[1]+'</small></button>'}).join("")}
+var LINKS=[["통합연금포털","흩어진 내 연금 조회, 상품 수익률·수수료 비교 (금융감독원)","https://100lifeplan.fss.or.kr"],["고용노동부 퇴직연금","제도 안내와 퇴직금 계산","https://www.moel.go.kr/retirementpay.do"],["근로복지공단 푸른씨앗","30명 이하 중소기업 퇴직연금기금 안내","https://pension.comwel.or.kr"],["내 퇴직연금 금융사 앱·고객센터","내 계좌, 상품, 디폴트옵션 확인",""],["금융감독원 퇴직연금 가이드북","더 깊이 알고 싶을 때","https://eiec.kdi.re.kr/policy/materialView.do?num=289587"]];
+function linksHTML(){return LINKS.map(function(l){return l[2]?'<a class="big" href="'+l[2]+'" target="_blank" rel="noopener">'+l[0]+'<small>'+l[1]+'</small></a>':'<div class="big">'+l[0]+'<small>'+l[1]+'</small></div>'}).join("")}
 function more(){show('<span class="lv">6장 · 더 알아볼 곳</span><h2>더 알아보고 싶다면</h2>'+linksHTML()+'<button class="btn pri" onclick="nextFlow()">마치기</button>');}
 
 /* ---------- 메뉴·용어·한 번에 보기 ---------- */
@@ -472,7 +474,7 @@ function basketResult(){
 }
 
 /* ---------- 3장 게임: 수수료 줄이기 ---------- */
-var fg={c:250,f1:1.0,f2:0.2,r:0};
+var fg={c:250,f1:0.9,f2:0.3,r:0};
 function feeCalc(f){var b=0;for(var y=0;y<34;y++){b=(b+fg.c)*(1+fg.r/100)*(1-f/100)}return b}
 function won(v){return Math.round(v).toLocaleString("ko-KR")+"만 원"}
 function feeGame(){
@@ -481,6 +483,7 @@ function feeGame(){
   '<div class="meter">회사가 1년에 넣어 주는 돈 <b id="vc"></b><input type="range" min="100" max="500" step="10" value="'+fg.c+'" oninput="fg.c=+this.value;feeDraw()"></div>'+
   '<div class="meter">지금 상품의 수수료(총보수) <b id="v1"></b><input type="range" min="0.1" max="2" step="0.1" value="'+fg.f1+'" oninput="fg.f1=+this.value;feeDraw()"></div>'+
   '<div class="meter">줄인 수수료 <b id="v2"></b><input type="range" min="0" max="2" step="0.1" value="'+fg.f2+'" oninput="fg.f2=+this.value;feeDraw()"></div>'+
+  '<p class="sub">기본값은 같은 TDF를 창구에서 가입했을 때(0.9%대)와 ETF로 샀을 때(0.3%대) 수준이에요.</p>'+
   '<div class="meter">수익률 가정 (선택) <b id="vr"></b><input type="range" min="0" max="5" step="0.5" value="'+fg.r+'" oninput="fg.r=+this.value;feeDraw()"></div></div>'+
   '<div class="card" id="fout"></div><div class="card">'+FEEBOX+'</div>'+
   '<button class="btn pri" onclick="st.feeDone=true;save();nextFlow()">다음으로</button>');
